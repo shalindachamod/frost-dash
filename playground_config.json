@@ -1,0 +1,86 @@
+{
+  "schema": [
+    {
+      "name": "startingLives",
+      "type": "number",
+      "label": "Starting Hearts",
+      "default": 3,
+      "min": 1,
+      "max": 5,
+      "step": 1
+    },
+    {
+      "name": "victoryScore",
+      "type": "number",
+      "label": "Victory Score",
+      "default": 5000,
+      "min": 2000,
+      "max": 10000,
+      "step": 500
+    },
+    {
+      "name": "comboWindowSeconds",
+      "type": "number",
+      "label": "Combo Window (s)",
+      "default": 3.0,
+      "min": 1.5,
+      "max": 5.0,
+      "step": 0.5
+    },
+    {
+      "name": "sleighMaxSpeed",
+      "type": "number",
+      "label": "Sleigh Flight Speed",
+      "default": 540,
+      "min": 340,
+      "max": 780,
+      "step": 20
+    },
+    {
+      "name": "dashCooldownSeconds",
+      "type": "number",
+      "label": "Frost Dash Cooldown (s)",
+      "default": 3.0,
+      "min": 1.5,
+      "max": 5.0,
+      "step": 0.5
+    },
+    {
+      "name": "baseScrollSpeed",
+      "type": "number",
+      "label": "Base Scroll Speed",
+      "default": 270,
+      "min": 180,
+      "max": 420,
+      "step": 15
+    },
+    {
+      "name": "obstacleSpawnInterval",
+      "type": "number",
+      "label": "Obstacle Spawn Interval (s)",
+      "default": 1.65,
+      "min": 0.9,
+      "max": 2.6,
+      "step": 0.05
+    },
+    {
+      "name": "defaultMusicVolume",
+      "type": "number",
+      "label": "Music Volume",
+      "default": 0.35,
+      "min": 0,
+      "max": 1,
+      "step": 0.05
+    }
+  ],
+  "values": {
+    "startingLives": 3,
+    "victoryScore": 5000,
+    "comboWindowSeconds": 3.0,
+    "sleighMaxSpeed": 540,
+    "dashCooldownSeconds": 3.0,
+    "baseScrollSpeed": 270,
+    "obstacleSpawnInterval": 1.65,
+    "defaultMusicVolume": 0.35
+  }
+}

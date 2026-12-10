@@ -1,0 +1,114 @@
+{
+  "title": "Frost Dash",
+  "language": [
+    "en"
+  ],
+  "hook": "Deliver gifts across snowy rooftops",
+  "game_overview": "Guide Santa's sleigh across a snowy village night, collecting festive gifts and golden stars while dodging icy hazards and frost sprites.",
+  "artstyle": "cozy-wholesome",
+  "genre": "arcade",
+  "winning_condition": "Score 5,000 points to complete the Christmas Eve delivery route and celebrate victory, with an optional Endless Delivery mode to chase higher scores.",
+  "losing_condition": "Lose all 3 Hearts by colliding with icy pillars, rolling snowballs, falling icicles, or frost sprites without an active Snowflake Shield.",
+  "player_mode": "single_player",
+  "supported_orientations": [
+    "landscape"
+  ],
+  "input_methods": [
+    "touch",
+    "mouse",
+    "keyboard",
+    "dpad"
+  ],
+  "score_options": {
+    "score_type": "points",
+    "score_order": "higher_is_better"
+  },
+  "low_end_device_support": true,
+  "mobile_playable": true,
+  "tv_playable": true,
+  "content_descriptors": [],
+  "controls": [
+    {
+      "input": "WASD / Arrow Keys / Touch: Left-thumb floating stick (analog)",
+      "action": "Steer Santa's sleigh smoothly in any direction across the snowy village sky."
+    },
+    {
+      "input": "Spacebar / Touch: Right-thumb Dash (tap)",
+      "action": "Trigger a brief Frost Dash burst with short invulnerability to weave through tight icy hazards."
+    },
+    {
+      "input": "P / Escape / Touch: Top-bar Pause button (tap)",
+      "action": "Pause or resume the active Christmas delivery run."
+    },
+    {
+      "input": "M / Touch: Top-bar Audio button (tap)",
+      "action": "Mute or unmute Web Audio synthesized sound effects and the soft festive chime loop."
+    },
+    {
+      "input": "T / Touch: Top-bar Theme button (tap)",
+      "action": "Toggle between Cozy Starlight Night and Shimmering Aurora sky themes."
+    }
+  ],
+  "sections": [
+    {
+      "title": "Touch Controls Plan",
+      "content": "Left thumb uses a floating analog stick (XY axes) anywhere on the left play zone for fluid sleigh steering, while the right thumb uses a single momentary timed Dash tap button with a cooldown ring. Top-bar icon taps handle Pause, Audio Mute, and Night/Aurora Theme switching, while keyboard, mouse drag, and gamepad controls remain active on every device.",
+      "summary": "Left-thumb floating analog stick for sleigh flight and right-thumb momentary Dash tap button."
+    },
+    {
+      "title": "Design Pillars",
+      "content": "1. Cozy Festive Atmosphere: Twinkling village lights, layered snowfall, and warm glowing gifts create inviting holiday warmth. 2. Snappy Forgiving Controls: Responsive 60 FPS delta-time flight with slightly forgiving hitboxes keeps weaving through hazards exciting and fair. 3. Risk-Reward Streaks: Chaining gifts builds a Combo multiplier and sparks celebratory particle bursts. 4. Progressive Challenge: Speed and obstacle patterns smoothly escalate as the score rises.",
+      "summary": "Cozy holiday charm, snappy arcade dodging, and escalating gift-streak rewards."
+    },
+    {
+      "title": "Core Loop",
+      "content": "The player pilots Santa's sleigh across a scrolling winter night sky over snowy village rooftops. Collecting Wrapped Gifts (+50), Candy Canes (+100), and Golden Stars (+250) builds a Combo Streak multiplier (up to x5) while avoiding Ice Pillars, Rolling Snowballs, Falling Icicles, and mischievous Frost Sprites. Temporary power-ups (Snowflake Shield, Gift Magnet, Speed Boost) empower risky collection runs. Reaching 5,000 points triggers Festive Victory with an option to continue in Endless mode; losing all 3 Hearts triggers Game Over with instant clean restart.",
+      "summary": "Fly, collect festive gifts, chain combos, dodge hazards, and grab power-ups to reach 5,000 points and set high scores."
+    },
+    {
+      "title": "Core Mechanics",
+      "content": "1. Collectibles & Combo Streak: Collecting gifts consecutively within 3 seconds increases the streak multiplier from x1 to x5; missing gifts or taking damage resets the streak. 2. Temporary Power-Ups: Snowflake Shield Bubble absorbs one hazard hit (8s max), Gift Magnet pulls nearby gifts toward the sleigh (7s), and Speed Boost accelerates flight with bonus points and obstacle-shattering aura (5s), each tracked on a HUD timer bar. 3. Frost Dash: A short burst dash on a 3-second cooldown for tight escapes. 4. Progressive Difficulty: Scroll velocity, Frost Sprite weaves, and falling icicle cadence ramp smoothly with score while keeping the opening 30 seconds welcoming. 5. Dual Festive Themes & Web Audio: Toggle between Cozy Starlight Night and Shimmering Aurora skies, accompanied by toggleable Web Audio API chimes, sparkle pickups, hit thuds, and a soft procedural holiday music box loop.",
+      "summary": "Collectible tiers, combo streaks, three timed power-ups, Frost Dash, theme toggle, and progressive difficulty."
+    },
+    {
+      "title": "Movement & Scrolling Alignment",
+      "content": "Scrolling Axis: Horizontal left-to-right scrolling with multi-layer parallax pine forests, glowing cottages, and twinkling distant mountains. Asset Orientation Baseline: Santa's sleigh faces right (3 o'clock) along the forward flight vector; incoming hazards approach from right to left or drop vertically from the top edge. Player Controls & Action Mappings: Named inputs move_up, move_down, move_left, move_right (WASD / Arrow keys / analog stick), dash (Spacebar / Dash tap), pause (P / Esc), mute (M), and toggle_theme (T). Movement Physics Dynamics: Smooth acceleration with subtle vertical pitch tilt based on vertical velocity and gentle damping so steering feels crisp without slippery drift; full delta-time (dt) normalization caps spikes and guarantees identical speed across refresh rates. Camera Behavior: Fixed full-viewport framing spanning 100% of the canvas width and height.",
+      "summary": "Horizontal left-to-right side-scrolling sky with smooth 2D sleigh physics and full-canvas playfield."
+    },
+    {
+      "title": "Visual Hierarchy & Layering",
+      "content": "Layer Separation: Background layers (starry sky or aurora ribbons, distant snowy mountains, pine silhouettes, and cozy village rooftops) use desaturated midnight-indigo and deep-slate tones with zero collision. Playfield entities use high-contrast silhouettes and luminous glows: warm crimson, gold, and peppermint hues for the sleigh and collectibles. Obstacle & Hazard Affordance: All hazards share a sharp glacial-cyan and frost-indigo visual language with crisp icy outlines and danger glints; Falling Icicles display a pulsing warning chevron at the top edge 0.8 seconds before dropping. HUD Overlay Integration: Compact translucent top-bar pills display Score, persistent High Score (localStorage), Combo Multiplier badge, 3 Heart lives, an active Power-Up countdown bar, and quick Mute/Theme/Pause buttons without blocking the central flight lane. Full Canvas Utilization: The playable flight corridor spans the entire canvas width and height above the rooftop trim.",
+      "summary": "Desaturated parallax night backdrop, bright festive collectibles, unmistakable icy hazards, and clean edge-pinned HUD."
+    },
+    {
+      "title": "Characters & Enemies",
+      "content": "Player: Santa's Sleigh — a cozy crimson-and-gold wooden sleigh piloted by a bundled festive courier with a billowing scarf and glowing brass lantern. Enemies & Hazards: 1. Frost Sprite — a mischievous floating crystalline ice spirit in frost-blue and deep-indigo that weaves in sine waves and lobs icy snowballs. 2. Rolling Snowball — a dense swirling snow sphere packed with frost crystals hurtling across mid-altitude lanes. 3. Falling Icicle — a razor-sharp translucent ice spear dropping vertically after a clear top-edge warning indicator. 4. Ice Pillar — frosted rooftop chimneys and jagged glacial spires rising along the lower flight lanes.",
+      "summary": "Santa's sleigh protagonist and four distinct glacial winter hazards."
+    },
+    {
+      "title": "Fairness Tools",
+      "content": "1. Forgiving Hitboxes: Collision circles/boxes on hazards are trimmed to 75% of their visual sprite bounds, while collectible pickup radii are expanded by 15% for generous feel. 2. Icicle Warning Telegraph: Pulsing exclamation chevrons preview falling icicles before entry. 3. Mercy Frames: Taking damage grants 1.6 seconds of shimmering invulnerability and gently clears overlapping projectiles so players never suffer unfair chain hits.",
+      "summary": "Forgiving hitboxes, telegraphed drops, and brief post-hit invulnerability."
+    },
+    {
+      "title": "Juice & Game Feel",
+      "content": "Anticipation/Input Juice: Sleigh nose tilts dynamically with vertical motion; Frost Dash stretches the sleigh silhouette with a crisp wind ring; menu buttons pulse warmly on hover. State Change Juice: Active Magnet draws shimmering golden tether arcs to incoming gifts; Snowflake Shield wraps the sleigh in a translucent spinning frost halo; Speed Boost leaves an aurora ribbon wake; gentle snow particles drift across foreground and background depth planes. Impact/Resolution Juice: Collecting gifts triggers colorful confetti and floating score popups; golden stars trigger a brief celebratory sparkle flash; taking a hit causes a brief screen shake, frost-shatter particles, and a muted chime thud.",
+      "summary": "Anticipation tilts, glowing particle trails, celebratory bursts, and synthesized holiday audio."
+    },
+    {
+      "title": "Social Mechanics & Audience",
+      "content": "Designed for all-ages holiday players and arcade high-score chasers. Persistent localStorage High Score tracking encourages repeated runs to beat personal records and achieve higher Combo streaks.",
+      "summary": "Family-friendly single-player arcade challenge with local high-score chasing."
+    },
+    {
+      "title": "Accessibility",
+      "content": "Distinct shapes and silhouettes separate every collectible (box, curved cane, five-point star) from hazards (spiky crystal sprite, jagged icicle, jagged pillar) so color is never the sole cue. Instant audio mute toggle, Night/Aurora contrast themes, and full keyboard, mouse, touch, and gamepad support ensure comfortable play across devices.",
+      "summary": "High-contrast readability, dual themes, forgiving hitboxes, and toggleable audio."
+    },
+    {
+      "title": "Structural Integrity",
+      "content": "Start Screen presents the Frost Dash title card, concise controls guide, theme/audio toggles, and Play button. Active Gameplay supports instant Pause overlay (Resume / Restart / Main Menu). Reaching 5,000 points displays a celebratory Victory banner with Continue Endless or Restart options; Game Over displays Final Score, New Best badge, Max Combo, and instant Play Again that cleanly resets all entities, timers, particles, combos, and active power-ups.",
+      "summary": "Complete menu-to-gameplay-to-restart flow with zero-leak state resets."
+    }
+  ]
+}
